@@ -1,0 +1,19 @@
+name: wish-production
+services:
+  wish:
+    image: wish:1.0.0-rc.1
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      WISH_DB_PATH: /data/wishes.sqlite
+    volumes:
+      - wish-data:/data
+    restart: unless-stopped
+
+volumes:
+  wish-data: {}

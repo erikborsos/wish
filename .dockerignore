@@ -1,0 +1,16 @@
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!tsconfig.json
+!vite.config.ts
+!src/
+!src/**
+!static/
+!static/**
+!tests/
+!tests/login.mjs
+!LICENSE
+!scripts/
+!scripts/bundle-icon.mjs
+!tests/wish-hooks.mjs
