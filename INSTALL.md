@@ -59,6 +59,33 @@ cat >> /data/wishes.jsonl
 
 For source installs, use an absolute host path and a writable output location. Delivery runs after saving, with a 10-second timeout per integration and no retries. Failures are logged independently. Updating an existing wish does not trigger delivery.
 
+### Example wish payload
+
+The webhook body and CLI input contain the same JSON. This example shows a high-priority movie request.
+
+```json
+{
+	"owner": "[\"server-id\",\"user-id\"]",
+	"requesterName": "Erik",
+	"item": {
+		"id": "movie-550",
+		"title": "Fight Club",
+		"type": "Movie",
+		"year": 1999,
+		"rating": "8.4",
+		"genre": "Drama",
+		"description": "An office worker starts an underground fight club.",
+		"runtime": "2h 19m"
+	},
+	"seasons": null,
+	"priority": "High"
+}
+```
+
+- `priority` is `"Low"`, `"Normal"` (default), or `"High"`.
+- `seasons` is `null` for movies or all seasons. For selected seasons, it contains the requested numbers, such as `[1, 3]`. The optional `item.seasons` field describes the available seasons.
+- `owner` is a string containing a JSON-encoded pair of server and user identifiers. `requesterName` can be `null`.
+
 ## Docker Compose
 
 Install Docker with Compose v2. You need network access to the Node image and npm registry during the build. No host Node installation is required. The supplied files build a local image named `wish:1.0.0-rc.1`.

@@ -2,7 +2,7 @@
 
 Wish gives people on a Jellyfin server a place to request movies, TV shows and anime. Members can choose seasons and discuss a request with admins. Admins manage the queue manually. Saving a wish never starts a download.
 
-**1.0.0-rc.1** · [Installation and operations](INSTALL.md) 
+**1.0.0-rc.1** · [Installation and operations](INSTALL.md)
 
 ## Start with Docker Compose
 
@@ -96,7 +96,7 @@ Wish's original code is available under the [BSD Zero Clause License (0BSD)](LIC
 
 ## Listen for new wishes
 
-Set `WISH_WEBHOOK_URL` or `WISH_HOOK_COMMAND` in `.env` to [send new wishes to a webhook or executable](INSTALL.md#new-wish-integrations). Both can run together.
+Set `WISH_WEBHOOK_URL` or `WISH_HOOK_COMMAND` in `.env` to [send new wishes to a webhook or executable](INSTALL.md#new-wish-integrations). Both can run together. See the [example JSON payload](INSTALL.md#example-wish-payload).
 
 For a custom in-process integration, register a listener once at module scope in `src/hooks.server.ts`. It runs after a new wish commits, including when someone removes and later recreates a wish. Editing priority or seasons does not fire it.
 
